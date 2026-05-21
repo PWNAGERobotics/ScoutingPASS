@@ -1098,8 +1098,35 @@ function swipePage(increment) {
       slides[slide].style.display = "table";
       document.getElementById('data').innerHTML = "";
       document.getElementById('copyButton').setAttribute('value','Copy Data');
+      updateNav();
     }
   }
+}
+
+function jumpToPage(targetSlide) {
+  if (qr_regenerate() == true) {
+    slides = document.getElementById("main-panel-holder").children;
+    if (targetSlide < slides.length && targetSlide >= 0) {
+      slides[slide].style.display = "none";
+      slide = targetSlide;
+      window.scrollTo(0, 0);
+      slides[slide].style.display = "table";
+      document.getElementById('data').innerHTML = "";
+      document.getElementById('copyButton').setAttribute('value','Copy Data');
+      updateNav();
+    }
+  }
+}
+
+function updateNav() {
+  const navLinks = document.querySelectorAll('#main-nav a');
+  navLinks.forEach((link, idx) => {
+    if (idx === slide) {
+      link.classList.add('nav-active');
+    } else {
+      link.classList.remove('nav-active');
+    }
+  });
 }
 
 function drawFields(name) {
