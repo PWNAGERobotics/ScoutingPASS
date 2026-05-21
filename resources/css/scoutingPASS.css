@@ -6,13 +6,95 @@
     src: url("../fonts/alexisv3.ttf") format('truetype');
 }
 
+:root {
+    --bg-primary: #000000;
+    --text-primary: #ffffff;
+    --text-secondary: #000000;
+    --panel-prematch: #000000;
+    --panel-auton: rgb(123, 168, 184);
+    --panel-teleop: rgb(175, 207, 163);
+    --panel-endgame: rgb(198, 186, 222);
+    --panel-postmatch: rgb(89, 134, 168);
+    --panel-qrcode: #ffffff;
+    --nav-bg: #1a1a1a;
+    --nav-text: #999999;
+    --nav-active: rgb(151, 199, 240);
+    --btn-primary: rgb(151, 199, 240);
+}
+
+[data-theme="dark"] {
+    --bg-primary: #121212;
+    --text-primary: #e0e0e0;
+    --text-secondary: #e0e0e0;
+    --panel-prematch: #121212;
+    --panel-auton: #2a3b42;
+    --panel-teleop: #314229;
+    --panel-endgame: #3b314f;
+    --panel-postmatch: #1a2a36;
+    --panel-qrcode: #1e1e1e;
+    --nav-bg: #000000;
+    --nav-text: #666666;
+    --nav-active: #1a659e;
+    --btn-primary: #1a659e;
+}
+
 html, body{
     height: 100%;
     width: 100%;
     margin: 0;
     padding: 0;
-    color: white;
-    background-color: black;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+    padding-bottom: 60px; /* Space for nav */
+}
+
+/* Nav Bar Styles */
+#main-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--nav-bg);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 60px;
+    z-index: 1000;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.5);
+}
+
+#main-nav a {
+    color: var(--nav-text);
+    text-decoration: none;
+    font-family: -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 10px;
+    flex: 1;
+    text-align: center;
+    transition: all 0.2s ease-in-out;
+}
+
+#main-nav a.nav-active {
+    color: var(--nav-active);
+    transform: scale(1.1);
+}
+
+/* Panel Backgrounds */
+.panel-prematch { background-color: var(--panel-prematch) !important; }
+.panel-auton { background-color: var(--panel-auton) !important; }
+.panel-teleop { background-color: var(--panel-teleop) !important; }
+.panel-endgame { background-color: var(--panel-endgame) !important; }
+.panel-postmatch { background-color: var(--panel-postmatch) !important; }
+.panel-qrcode { background-color: var(--panel-qrcode) !important; }
+.panel-qrcode h1, .panel-qrcode h2, .panel-qrcode #qr-table { color: var(--text-secondary); background-color: var(--panel-qrcode); }
+
+/* Buttons */
+.button-animated, input[type="button"] {
+    transition: transform 0.1s;
+}
+.button-animated:active, input[type="button"]:active {
+    transform: scale(0.95);
 }
 
 #prematch_table, #postmatch_table {
@@ -80,10 +162,11 @@ html, body{
     position: absolute;
     left: 0;
     top: 0;
-    color: white;
-    background-color: black;
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
     font-family : -apple-system, BlinkMacSystemFont, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif !important;
     text-align: justify;
+    padding-bottom: 60px;
 }
 
 #prematch{

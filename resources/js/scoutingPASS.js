@@ -70,7 +70,7 @@ function addTimer(table, idx, name, data) {
   button1.setAttribute("id", "start_" + data.code);
   button1.setAttribute("type", "button");
   button1.setAttribute("onclick", "timer(this.parentElement)");
-  button1.setAttribute("value", "Start");
+  button1.setAttribute("value", t("btn_start"));
   cell.appendChild(button1);
 
   var inp = document.createElement("input");
@@ -99,7 +99,7 @@ function addTimer(table, idx, name, data) {
   button2.setAttribute("id", "clear_" + data.code);
   button2.setAttribute("type", "button");
   button2.setAttribute("onclick", "resetTimer(this.parentElement)");
-  button2.setAttribute("value", "Reset");
+  button2.setAttribute("value", t("btn_reset"));
   cell.appendChild(button2);
   var lineBreak = document.createElement("br");
   cell.appendChild(lineBreak);
@@ -109,13 +109,13 @@ function addTimer(table, idx, name, data) {
     button3.setAttribute("id", "cycle_" + data.code);
     button3.setAttribute("type", "button");
     button3.setAttribute("onclick", "newCycle(this.parentElement)");
-    button3.setAttribute("value", "New Cycle");
+    button3.setAttribute("value", t("btn_new_cycle"));
     cell.appendChild(button3);
     var button4 = document.createElement("input");
     button4.setAttribute("id", "undo_" + data.code);
     button4.setAttribute("type", "button");
     button4.setAttribute("onclick", "undoCycle(this.parentElement)");
-    button4.setAttribute("value", "Undo");
+    button4.setAttribute("value", t("btn_undo"));
     button4.setAttribute('style', "margin-left: 20px;");
     cell.appendChild(button4);
   }
@@ -312,7 +312,7 @@ function addClickableImage(table, idx, name, data) {
       let undoButton = document.createElement("input");
       undoButton.setAttribute("type", "button");
       undoButton.setAttribute("onclick", "undo(this.parentElement)");
-      undoButton.setAttribute("value", "Undo");
+      undoButton.setAttribute("value", t("btn_undo"));
       undoButton.setAttribute("id", "undo_" + data.code);
       undoButton.setAttribute("class", "undoButton");
       cell.appendChild(undoButton);
@@ -323,7 +323,7 @@ function addClickableImage(table, idx, name, data) {
       let flipButton = document.createElement("input");
       flipButton.setAttribute("type", "button");
       flipButton.setAttribute("onclick", "flip(this.parentElement)");
-      flipButton.setAttribute("value", "Flip Image");
+      flipButton.setAttribute("value", t("btn_flip"));
       flipButton.setAttribute("id", "flip_" + data.code);
       flipButton.setAttribute("class", "flipButton");
       if (showUndo) {
@@ -681,7 +681,7 @@ function addElement(table, idx, data) {
   var type = null;
   var name = 'Default Name';
   if (data.hasOwnProperty('name')) {
-    name = data.name
+    name = typeof t === "function" ? t(data.name) : data.name;
   }
   if (data.hasOwnProperty('type')) {
     type = data.type
@@ -870,7 +870,7 @@ function validateData() {
 	}
   }
   if (ret == false) {
-    alert("Enter all required values\n" + errStr);
+    alert(t("msg_missing") + "\n" + errStr);
   }
   return ret
 }
@@ -970,6 +970,7 @@ function qr_clear() {
 }
 
 function clearForm() {
+  saveMatchToHistory();
   var match = 0;
   var e = 0;
 
@@ -1089,6 +1090,7 @@ function moveTouch(e) {
 };
 
 function swipePage(increment) {
+  haptic();
   if (qr_regenerate() == true) {
     slides = document.getElementById("main-panel-holder").children
     if (slide + increment < slides.length && slide + increment >= 0) {
@@ -1098,9 +1100,85 @@ function swipePage(increment) {
       slides[slide].style.display = "table";
       document.getElementById('data').innerHTML = "";
       document.getElementById('copyButton').setAttribute('value','Copy Data');
+      updateNav();
     }
   }
 }
+
+function jumpToPage(targetSlide) {
+  haptic();
+  if (qr_regenerate() == true) {
+    slides = document.getElementById("main-panel-holder").children;
+    if (targetSlide < slides.length && targetSlide >= 0) {
+      slides[slide].style.display = "none";
+      slide = targetSlide;
+      window.scrollTo(0, 0);
+      slides[slide].style.display = "table";
+      document.getElementById('data').innerHTML = "";
+      document.getElementById('copyButton').setAttribute('value','Copy Data');
+      updateNav();
+    }
+  }
+}
+
+function updateNav() {
+  const navLinks = document.querySelectorAll('#main-nav a');
+  navLinks.forEach((link, idx) => {
+    if (idx === slide) {
+      link.classList.add('nav-active');
+    } else {
+      link.classList.remove('nav-active');
+    }
+  });
+}
+
+function saveMatchToHistory() {
+  if (typeof data !== 'undefined' && data) {
+    let history = JSON.parse(localStorage.getItem('scoutHistory') || '[]');
+    let matchId = document.getElementById("input_m") ? document.getElementById("input_m").value : "Unknown";
+    let teamId = document.getElementById("input_t") ? document.getElementById("input_t").value : "Unknown";
+    let timestamp = new Date().toISOString();
+    history.push({ timestamp: timestamp, match: matchId, team: teamId, data: data });
+    localStorage.setItem('scoutHistory', JSON.stringify(history));
+    loadHistory();
+  }
+}
+
+function loadHistory() {
+  let list = document.getElementById('history-list');
+  if (!list) return;
+  let history = JSON.parse(localStorage.getItem('scoutHistory') || '[]');
+  list.innerHTML = '';
+  if (history.length === 0) {
+    list.innerHTML = '<p>' + t("msg_no_history") + '</p>';
+    return;
+  }
+  history.slice().reverse().forEach((item, index) => {
+    let div = document.createElement('div');
+    div.style.cssText = 'border: 1px solid var(--text-primary); margin: 5px; padding: 10px; border-radius: 5px;';
+    div.innerHTML = `<strong>Match:</strong> ${item.match} | <strong>Team:</strong> ${item.team}<br>
+    <small>${new Date(item.timestamp).toLocaleString()}</small><br>
+    <button type="button" onclick="viewHistoryMatch('${item.timestamp}')" class="button-animated" style="margin-top: 5px; padding: 5px; background: var(--btn-primary); border: none; color: var(--btn-text-primary);">${t("msg_view_qr")}</button>`;
+    list.appendChild(div);
+  });
+}
+
+function viewHistoryMatch(timestamp) {
+  let history = JSON.parse(localStorage.getItem('scoutHistory') || '[]');
+  let match = history.find(m => m.timestamp === timestamp);
+  if (match) {
+    qr.makeCode(match.data);
+    jumpToPage(5);
+    document.getElementById("display_qr-info").textContent = "Viewing History: Match " + match.match + " Team " + match.team;
+  }
+}
+
+function haptic() {
+  if (navigator.vibrate) navigator.vibrate(50);
+}
+
+// Initialize history on load
+window.addEventListener('load', loadHistory);
 
 function drawFields(name) {
   var fields = document.querySelectorAll("[id*='canvas_']");
