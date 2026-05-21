@@ -33,6 +33,7 @@
 			<a href="javascript:void(0)" onclick="jumpToPage(3)" id="nav-endgame">Endgame</a>
 			<a href="javascript:void(0)" onclick="jumpToPage(4)" id="nav-postmatch">Post</a>
 			<a href="javascript:void(0)" onclick="jumpToPage(5)" id="nav-qr">QR</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(6)" id="nav-history">History</a>
 		</nav>
 		<form id="scoutingForm" onsubmit="return false" name="scoutingForm">
 			<div id="main-panel-holder">
@@ -118,6 +119,12 @@
 						<button type="button" class="clearForm" onclick="clearForm()">Clear Form</button>
 					</div>
 					<br>
+				</div>
+
+				<div id="history" class="main-panel panel-history">
+					<h1 class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">n</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>History</h1>
+					<h2>Saved Matches</h2>
+					<div id="history-list" style="padding: 10px; overflow-y: auto; max-height: 70vh;"></div>
 				</div>
 			</div>
 		</form>

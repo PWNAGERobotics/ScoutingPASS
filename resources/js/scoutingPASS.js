@@ -970,6 +970,7 @@ function qr_clear() {
 }
 
 function clearForm() {
+  saveMatchToHistory();
   var match = 0;
   var e = 0;
 
@@ -1089,6 +1090,7 @@ function moveTouch(e) {
 };
 
 function swipePage(increment) {
+  haptic();
   if (qr_regenerate() == true) {
     slides = document.getElementById("main-panel-holder").children
     if (slide + increment < slides.length && slide + increment >= 0) {
@@ -1104,6 +1106,7 @@ function swipePage(increment) {
 }
 
 function jumpToPage(targetSlide) {
+  haptic();
   if (qr_regenerate() == true) {
     slides = document.getElementById("main-panel-holder").children;
     if (targetSlide < slides.length && targetSlide >= 0) {
@@ -1128,6 +1131,54 @@ function updateNav() {
     }
   });
 }
+
+function saveMatchToHistory() {
+  if (typeof data !== 'undefined' && data) {
+    let history = JSON.parse(localStorage.getItem('scoutHistory') || '[]');
+    let matchId = document.getElementById("input_m") ? document.getElementById("input_m").value : "Unknown";
+    let teamId = document.getElementById("input_t") ? document.getElementById("input_t").value : "Unknown";
+    let timestamp = new Date().toISOString();
+    history.push({ timestamp: timestamp, match: matchId, team: teamId, data: data });
+    localStorage.setItem('scoutHistory', JSON.stringify(history));
+    loadHistory();
+  }
+}
+
+function loadHistory() {
+  let list = document.getElementById('history-list');
+  if (!list) return;
+  let history = JSON.parse(localStorage.getItem('scoutHistory') || '[]');
+  list.innerHTML = '';
+  if (history.length === 0) {
+    list.innerHTML = '<p>No saved matches yet.</p>';
+    return;
+  }
+  history.slice().reverse().forEach((item, index) => {
+    let div = document.createElement('div');
+    div.style.cssText = 'border: 1px solid var(--text-primary); margin: 5px; padding: 10px; border-radius: 5px;';
+    div.innerHTML = `<strong>Match:</strong> ${item.match} | <strong>Team:</strong> ${item.team}<br>
+    <small>${new Date(item.timestamp).toLocaleString()}</small><br>
+    <button type="button" onclick="viewHistoryMatch('${item.timestamp}')" class="button-animated" style="margin-top: 5px; padding: 5px; background: var(--btn-primary); border: none; color: var(--btn-text-primary);">View QR</button>`;
+    list.appendChild(div);
+  });
+}
+
+function viewHistoryMatch(timestamp) {
+  let history = JSON.parse(localStorage.getItem('scoutHistory') || '[]');
+  let match = history.find(m => m.timestamp === timestamp);
+  if (match) {
+    qr.makeCode(match.data);
+    jumpToPage(5);
+    document.getElementById("display_qr-info").textContent = "Viewing History: Match " + match.match + " Team " + match.team;
+  }
+}
+
+function haptic() {
+  if (navigator.vibrate) navigator.vibrate(50);
+}
+
+// Initialize history on load
+window.addEventListener('load', loadHistory);
 
 function drawFields(name) {
   var fields = document.querySelectorAll("[id*='canvas_']");
