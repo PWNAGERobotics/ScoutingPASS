@@ -8,6 +8,7 @@
 		<script src="resources/js/easy.qrcode.min.js"></script>
 		<script src="resources/js/TBAInterface.js"></script>
 		<script src="resources/js/googleSheets.js"></script>
+		<script src="resources/js/translations.js"></script>
 		<script src="resources/js/scoutingPASS.js"></script>
 		<script src="2026/rebuilt_config.js"></script>
 		<link rel="stylesheet" href="resources/css/scoutingPASS.css">
@@ -27,70 +28,74 @@
 
 	<body>
 		<nav id="main-nav">
-			<a href="javascript:void(0)" onclick="jumpToPage(0)" id="nav-prematch" class="nav-active">Pre</a>
-			<a href="javascript:void(0)" onclick="jumpToPage(1)" id="nav-auton">Auton</a>
-			<a href="javascript:void(0)" onclick="jumpToPage(2)" id="nav-teleop">Teleop</a>
-			<a href="javascript:void(0)" onclick="jumpToPage(3)" id="nav-endgame">Endgame</a>
-			<a href="javascript:void(0)" onclick="jumpToPage(4)" id="nav-postmatch">Post</a>
-			<a href="javascript:void(0)" onclick="jumpToPage(5)" id="nav-qr">QR</a>
-			<a href="javascript:void(0)" onclick="jumpToPage(6)" id="nav-history">History</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(0)" id="nav-prematch" class="nav-active" data-i18n="nav_pre">Pre</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(1)" id="nav-auton" data-i18n="nav_auton">Auton</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(2)" id="nav-teleop" data-i18n="nav_teleop">Teleop</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(3)" id="nav-endgame" data-i18n="nav_endgame">Endgame</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(4)" id="nav-postmatch" data-i18n="nav_post">Post</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(5)" id="nav-qr" data-i18n="nav_qr">QR</a>
+			<a href="javascript:void(0)" onclick="jumpToPage(6)" id="nav-history" data-i18n="nav_history">History</a>
+			<select id="lang-select" onchange="setLanguage(this.value)" style="background: transparent; color: var(--nav-text); border: 1px solid var(--nav-text); border-radius: 4px; padding: 5px; margin-right: 10px;">
+				<option value="en">EN</option>
+				<option value="tr">TR</option>
+			</select>
 		</nav>
 		<form id="scoutingForm" onsubmit="return false" name="scoutingForm">
 			<div id="main-panel-holder">
 				<div id="prematch" class="main-panel panel-prematch">
 					<h1 id="prematchHeader1" class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">N</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>Scouting PASS</h1>
-					<h2 id="prematchHeader2">pre-match</h2>
-					<p class="match-label"><input type="button" value="Next" id="nextButton1" onclick="swipePage(1)"></p>
+					<h2 id="prematchHeader2" data-i18n="page_prematch">pre-match</h2>
+					<p class="match-label"><input type="button" value="Next" id="nextButton1" onclick="swipePage(1)" data-i18n="btn_next"></p>
 					<table id="prematch_table" style="font: Roboto">
 					<!-- ###PRE-MATCH-COMPONENTS###-->
 					</table>
-					<p class="match-label"><input type="button" value="Next" id="nextButton2" onclick="swipePage(1)"></p>
+					<p class="match-label"><input type="button" value="Next" id="nextButton2" onclick="swipePage(1)" data-i18n="btn_next"></p>
 				</div>
 
 				<div id="auton" class="main-panel panel-auton">
 					<h1 id="autonHeader1" class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">n</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>Scouting PASS</h1>
-					<h2 id="autonHeader2">Auton</h2>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton1" onclick="swipePage(-1)"><input type="button" value="Next" id="nextButton3" onclick="swipePage(1)"></p>
+					<h2 id="autonHeader2" data-i18n="page_auton">Auton</h2>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton1" onclick="swipePage(-1)" data-i18n="btn_prev"><input type="button" value="Next" id="nextButton3" onclick="swipePage(1)" data-i18n="btn_next"></p>
 					<table id="auton_table">
 					<!-- ###AUTON-COMPONENTS###-->
 					</table>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton2" onclick="swipePage(-1)"> <input type="button" value="Next" id="nextButton4" onclick="swipePage(1)"></p>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton2" onclick="swipePage(-1)" data-i18n="btn_prev"> <input type="button" value="Next" id="nextButton4" onclick="swipePage(1)" data-i18n="btn_next"></p>
 				</div>
 
 				<div id="teleop" class="main-panel panel-teleop">
 					<h1 id="teleopHeader1" class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">n</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>Scouting PASS</h1>
-					<h2 id="teleopHeader2" >Teleop</h2>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton3" onclick="swipePage(-1)"><input type="button" value="Next" id="nextButton5" onclick="swipePage(1)"></p>
+					<h2 id="teleopHeader2" data-i18n="page_teleop">Teleop</h2>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton3" onclick="swipePage(-1)" data-i18n="btn_prev"><input type="button" value="Next" id="nextButton5" onclick="swipePage(1)" data-i18n="btn_next"></p>
 					<table id="teleop_table">
 						<!-- ###TELEOP-COMPONENTS###-->
 					</table>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton4" onclick="swipePage(-1)"> <input type="button" value="Next" id="nextButton6" onclick="swipePage(1)"></p>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton4" onclick="swipePage(-1)" data-i18n="btn_prev"> <input type="button" value="Next" id="nextButton6" onclick="swipePage(1)" data-i18n="btn_next"></p>
 				</div>
 
 				<div id="endgame" class="main-panel panel-endgame">
 					<h1 id="endgameHeader1" class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">n</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>Scouting PASS</h1>
-					<h2 id="endgameHeader2">Endgame</h2>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton5" onclick="swipePage(-1)"><input type="button" value="Next" id="nextButton7" onclick="swipePage(1)"></p>
+					<h2 id="endgameHeader2" data-i18n="page_endgame">Endgame</h2>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton5" onclick="swipePage(-1)" data-i18n="btn_prev"><input type="button" value="Next" id="nextButton7" onclick="swipePage(1)" data-i18n="btn_next"></p>
 					<table id="endgame_table">
 						<!-- ###ENDGAME-COMPONENTS###-->
 					</table>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton6" onclick="swipePage(-1)"> <input type="button" value="Next" id="nextButton8" onclick="swipePage(1)"></p>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton6" onclick="swipePage(-1)" data-i18n="btn_prev"> <input type="button" value="Next" id="nextButton8" onclick="swipePage(1)" data-i18n="btn_next"></p>
 				</div>
 
 				<div id="post-match" class="main-panel panel-postmatch">
 					<h1 id="postmatchHeader" class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">n</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>Scouting PASS</h1>
-					<h2>Miscellaneous</h2>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton7" onclick="swipePage(-1)"><input type="button" value="Next" id="nextButton9" onclick="swipePage(1)"></p>
+					<h2 data-i18n="page_postmatch">Miscellaneous</h2>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton7" onclick="swipePage(-1)" data-i18n="btn_prev"><input type="button" value="Next" id="nextButton9" onclick="swipePage(1)" data-i18n="btn_next"></p>
 					<table id="postmatch_table">
 						<!-- ###POST-MATCH-COMPONENTS###-->
 					</table>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton8" onclick="swipePage(-1)"> <input type="button" value="Next" id="nextButton10" onclick="swipePage(1)"></p>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton8" onclick="swipePage(-1)" data-i18n="btn_prev"> <input type="button" value="Next" id="nextButton10" onclick="swipePage(1)" data-i18n="btn_next"></p>
 				</div>
 
 				<div id="qr-code" class="main-panel panel-qrcode">
 					<h1 id="qrHeader1" class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">n</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>Scouting 2026</h1>
-					<h2 id="qrHeader2">Generate QR Code</h2>
-					<p class="match-label"><input type="button" value="Prev" id="prevButton9" onclick="swipePage(-1)"></p>
+					<h2 id="qrHeader2" data-i18n="page_qrcode">Generate QR Code</h2>
+					<p class="match-label"><input type="button" value="Prev" id="prevButton9" onclick="swipePage(-1)" data-i18n="btn_prev"></p>
 					<p id="qr-info"><span id="display_qr-info" style="border: none; text-align: center;"></span></p>
 					<script>
     					window.goatcounter = { path: function(p) { return location.host + p }}
@@ -111,19 +116,19 @@
 				</td><td width="5%">&nbsp;</td></tr>
 			</table>
 					<p></p>
-					<p class="match-label"><input type="button" value="Display Data" id="displayButton" onclick="displayData()"><input type="button" value="Copy Data" id="copyButton" onclick="copyData()"></p>
+					<p class="match-label"><input type="button" value="Display Data" id="displayButton" onclick="displayData()" data-i18n="btn_display_data"><input type="button" value="Copy Data" id="copyButton" onclick="copyData()" data-i18n="btn_copy_data"></p>
 					<div id="submitButton">
-						<button id="submit" type="submit" class="submitForm">Send to Google Sheets</button>
+						<button id="submit" type="submit" class="submitForm button-animated" data-i18n="btn_send_sheets">Send to Google Sheets</button>
 					</div>
 					<div id="clearButton">
-						<button type="button" class="clearForm" onclick="clearForm()">Clear Form</button>
+						<button type="button" class="clearForm button-animated" onclick="clearForm()" data-i18n="btn_clear">Clear Form</button>
 					</div>
 					<br>
 				</div>
 
 				<div id="history" class="main-panel panel-history">
 					<h1 class="page_title"><span class="odd">P</span><span class="even">W</span><span class="odd">n</span><span class="even">A</span><span class="odd">G</span><span class="even">E</span><br>History</h1>
-					<h2>Saved Matches</h2>
+					<h2 data-i18n="page_history">Saved Matches</h2>
 					<div id="history-list" style="padding: 10px; overflow-y: auto; max-height: 70vh;"></div>
 				</div>
 			</div>

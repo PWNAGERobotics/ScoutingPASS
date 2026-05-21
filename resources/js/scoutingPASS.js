@@ -70,7 +70,7 @@ function addTimer(table, idx, name, data) {
   button1.setAttribute("id", "start_" + data.code);
   button1.setAttribute("type", "button");
   button1.setAttribute("onclick", "timer(this.parentElement)");
-  button1.setAttribute("value", "Start");
+  button1.setAttribute("value", t("btn_start"));
   cell.appendChild(button1);
 
   var inp = document.createElement("input");
@@ -99,7 +99,7 @@ function addTimer(table, idx, name, data) {
   button2.setAttribute("id", "clear_" + data.code);
   button2.setAttribute("type", "button");
   button2.setAttribute("onclick", "resetTimer(this.parentElement)");
-  button2.setAttribute("value", "Reset");
+  button2.setAttribute("value", t("btn_reset"));
   cell.appendChild(button2);
   var lineBreak = document.createElement("br");
   cell.appendChild(lineBreak);
@@ -109,13 +109,13 @@ function addTimer(table, idx, name, data) {
     button3.setAttribute("id", "cycle_" + data.code);
     button3.setAttribute("type", "button");
     button3.setAttribute("onclick", "newCycle(this.parentElement)");
-    button3.setAttribute("value", "New Cycle");
+    button3.setAttribute("value", t("btn_new_cycle"));
     cell.appendChild(button3);
     var button4 = document.createElement("input");
     button4.setAttribute("id", "undo_" + data.code);
     button4.setAttribute("type", "button");
     button4.setAttribute("onclick", "undoCycle(this.parentElement)");
-    button4.setAttribute("value", "Undo");
+    button4.setAttribute("value", t("btn_undo"));
     button4.setAttribute('style', "margin-left: 20px;");
     cell.appendChild(button4);
   }
@@ -312,7 +312,7 @@ function addClickableImage(table, idx, name, data) {
       let undoButton = document.createElement("input");
       undoButton.setAttribute("type", "button");
       undoButton.setAttribute("onclick", "undo(this.parentElement)");
-      undoButton.setAttribute("value", "Undo");
+      undoButton.setAttribute("value", t("btn_undo"));
       undoButton.setAttribute("id", "undo_" + data.code);
       undoButton.setAttribute("class", "undoButton");
       cell.appendChild(undoButton);
@@ -323,7 +323,7 @@ function addClickableImage(table, idx, name, data) {
       let flipButton = document.createElement("input");
       flipButton.setAttribute("type", "button");
       flipButton.setAttribute("onclick", "flip(this.parentElement)");
-      flipButton.setAttribute("value", "Flip Image");
+      flipButton.setAttribute("value", t("btn_flip"));
       flipButton.setAttribute("id", "flip_" + data.code);
       flipButton.setAttribute("class", "flipButton");
       if (showUndo) {
@@ -681,7 +681,7 @@ function addElement(table, idx, data) {
   var type = null;
   var name = 'Default Name';
   if (data.hasOwnProperty('name')) {
-    name = data.name
+    name = typeof t === "function" ? t(data.name) : data.name;
   }
   if (data.hasOwnProperty('type')) {
     type = data.type
@@ -870,7 +870,7 @@ function validateData() {
 	}
   }
   if (ret == false) {
-    alert("Enter all required values\n" + errStr);
+    alert(t("msg_missing") + "\n" + errStr);
   }
   return ret
 }
@@ -1150,7 +1150,7 @@ function loadHistory() {
   let history = JSON.parse(localStorage.getItem('scoutHistory') || '[]');
   list.innerHTML = '';
   if (history.length === 0) {
-    list.innerHTML = '<p>No saved matches yet.</p>';
+    list.innerHTML = '<p>' + t("msg_no_history") + '</p>';
     return;
   }
   history.slice().reverse().forEach((item, index) => {
@@ -1158,7 +1158,7 @@ function loadHistory() {
     div.style.cssText = 'border: 1px solid var(--text-primary); margin: 5px; padding: 10px; border-radius: 5px;';
     div.innerHTML = `<strong>Match:</strong> ${item.match} | <strong>Team:</strong> ${item.team}<br>
     <small>${new Date(item.timestamp).toLocaleString()}</small><br>
-    <button type="button" onclick="viewHistoryMatch('${item.timestamp}')" class="button-animated" style="margin-top: 5px; padding: 5px; background: var(--btn-primary); border: none; color: var(--btn-text-primary);">View QR</button>`;
+    <button type="button" onclick="viewHistoryMatch('${item.timestamp}')" class="button-animated" style="margin-top: 5px; padding: 5px; background: var(--btn-primary); border: none; color: var(--btn-text-primary);">${t("msg_view_qr")}</button>`;
     list.appendChild(div);
   });
 }
